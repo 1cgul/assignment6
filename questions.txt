@@ -1,0 +1,51 @@
+Q1-Explain why Windows, Linux, and Solaris implement multiple locking mechanisms. 
+Describe the circumstances under which they use spinlocks, mutex locks, semaphores,
+ adaptive mutex locks, and condition variables. In each case, explain why the mechanism 
+ is needed.
+
+Answer: The type of locking mechanism depends upon the situation:
+
+-Spinlocks are appropriate for short periods of time within a critical section of code
+ that will run on a multiprocessor environment with little delay to the waiting thread.
+  Instead of blocking, the active thread will loop until it checks the status of the lock.
+
+-Mutex locks are used when long critical sections occur in your program where it is
+more desirable to block the waiting thread rather than waste CPU cycles with the 
+"spinning" concept.
+
+-Semaphores are useful for tracking how many available units of resources exist at any
+ point in time and for synchronizing access to multiple versions of a resource (e.g.,
+  connection pooling).
+
+-Adaptive mutex locks begin by behaving like spinlocks for short waits and then 
+automatically switch to mutex behavior once they determine that acquiring the lock
+ takes too much time.
+
+-Condition variables can be used to synchronize threads when you want one or more 
+threads to wait until some condition(s) have been met. This is especially
+useful for producer-consumer models.
+
+Q2-Explain why spinlocks are not appropriate for single-processor systems yet are
+ often used in multiprocessor systems.
+
+Answer: On single-processor systems, a thread spinning wastes CPU cycles because the lock 
+holder can't run simultaneously to release the lock - the spinning thread must be 
+context-switched out anyway. On multiprocessor systems, the lock holder can execute on 
+another processor while the waiting thread spins, making spinlocks efficient for short 
+wait times and avoiding expensive context switch overhead.
+
+Q3-In Section 6.4, we mentioned that disabling interrupts frequently can affect the
+ system's clock. Explain why this can occur and how such effects can be minimized.
+
+Answer: The system clock relies on timer interrupts to keep accurate time. When interrupts 
+are disabled, timer interrupts are missed, causing the system clock to fall behind real 
+time. To minimize this: keep interrupt-disabled periods extremely short, only disable 
+interrupts for minimal critical sections, and use alternative synchronization mechanisms 
+(like mutex locks) when possible instead of disabling interrupts.
+
+Q4-Write a Program using Mutex and Pthread, where Thread_1 writes information into
+ Shared Variable and Thread_2 reads Information from that Shared Data. Submit your 
+ GitHub link for your program.
+
+Answer: See mutex_pthread.c file.
+
